@@ -69,8 +69,8 @@ Optional, for the take-home Lab 3 only: a laptop with Python 3.10 or newer.
 
 | Lab | What you do |
 | --- | --- |
-| Lab 0 · Hello, model | Connect to a model, ask a question, read the tokens used and seconds taken. |
-| Lab 1 · Policy Q&A | Chunk and embed a synthetic college policy, retrieve, answer four fixed questions. Then change one setting at a time and see what breaks. |
+| Lab 0 · Hello, model | Connect to a model, ask a question, read the tokens used and seconds taken. Then ask the same question three times at two temperatures, and ask once with and once without a document. |
+| Lab 1 · Policy Q&A | See meaning as distance, then chunk and embed a synthetic college policy, retrieve, answer four fixed questions. Then change one setting at a time and see what breaks. |
 | Lab 2 · Tool-using agent | An agent built with Microsoft Agent Framework checks attendance eligibility (42 of 60 classes against a 75% rule) using two tools: `attendance_percent` and `classes_needed`. Read its tool-call trace, try the "break it" experiments, then see the same loop written by hand with the `openai` library (Part F). |
 | Lab 3 (optional, take-home) | Serve the same tools over MCP from your laptop. |
 
@@ -101,6 +101,8 @@ These videos are part of the session. Watching them in advance is optional.
 
 | Module | Video | Link |
 | --- | --- | --- |
+| Module 1 · How LLMs work (optional) | *Large Language Models explained briefly* (3Blue1Brown, about 8 min) | https://www.youtube.com/watch?v=LPZh9BOjkQs |
+| Module 2 · RAG (optional) | *What is Retrieval-Augmented Generation (RAG)?* (IBM Technology, about 7 min) | https://www.youtube.com/watch?v=T-D1OfcDW1M |
 | Module 3 · Agents that use tools | *AI agents explained* (Google Cloud) | https://www.youtube.com/watch?v=d0wUM8hIaxE |
 | Module 4 · MCP | *How Model Context Protocol (MCP) actually works* (Google Cloud Tech) | https://www.youtube.com/watch?v=cGuyrANVi4A |
 | Module 4 · Security | *MCP Security: The Exploit Playbook (And How to Stop Them)* (Vitor Balocco) | https://www.youtube.com/watch?v=xsiQRePC5-s |
@@ -108,7 +110,7 @@ These videos are part of the session. Watching them in advance is optional.
 
 While watching the security video, note which leg of the "lethal trifecta" (private data, untrusted content, a way out) each example removes.
 
-Modules 1 and 2 use a short chat poll and discussion instead of a video.
+Modules 1 and 2 use a live demo, a short chat poll and discussion. Each has one optional clip, played only if the module is ahead of time.
 
 ---
 
