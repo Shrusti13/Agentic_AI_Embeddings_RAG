@@ -5,14 +5,14 @@ This repository holds everything you need for the hands-on labs and the session 
 
 ---
 
-## 1. The day at a glance
+## 1. Modules at a glance
 
-| Time (IST) | Module | Lab |
+| Module | Topic | Hands-on |
 | --- | --- | --- |
-| 10:00–11:30 | 1 · AI Reality Check: what works, what fails, LLMs, workflows and agents | Lab 0 · Hello, model | |
-| 11:45–13:15 | 2 · Embeddings and RAG: giving AI your own knowledge | Lab 1 · Policy Q&A | |
-| 14:00–15:30 | 3 · Agents that use tools: from chatbot to agentic engineering | Lab 2 · Tool-using agent ||
-| 15:45–17:15 | 4 · Beyond the demo: MCP, multi-agent systems, security, the Microsoft stack | Speaker demo + optional Lab 3 |
+| 1 | AI reality check: what works, what fails, LLMs, workflows and agents | Lab 0 · Hello, model |
+| 2 | Embeddings and RAG: giving AI your own knowledge | Lab 1 · Policy Q&A |
+| 3 | Agents that use tools: from chatbot to agentic engineering | Lab 2 · Tool-using agent |
+| 4 | Beyond the demo: MCP, multi-agent systems, security, the Microsoft stack | Security demo + optional Lab 3 |
 
 
 ---
@@ -25,7 +25,7 @@ Agentic_AI_Embeddings_RAG/
 │   ├── Lab0_Hello_LLM.ipynb       Module 1: connect to a model
 │   ├── Lab1_RAG_policy.ipynb      Module 2: build, break and fix RAG
 │   └── Lab2_Agent_tools.ipynb     Module 3: an agent that uses tools
-├── Presentation/                  Slides for the day
+├── Presentation/                  Session slide deck (.pptx)
 └── Readme.md                      This file
 ```
 
@@ -33,7 +33,7 @@ Suggested order:
 
 1. Read this page, then complete the **prerequisites** in section 3.
 2. Open the notebooks **in the order Lab 0, Lab 1, Lab 2**. Each one builds on the last (same key, same setup).
-3. During the session, follow the slides. Each module goes: problem, concept, how it connects to the lab, prerequisites, lab steps, lab time, takeaways.
+3. During the session, follow the slides. Each module goes: problem, concept, how it connects to the lab, prerequisites, lab steps, takeaways.
 4. After the session, rerun the notebooks at your own pace and try the "break it" experiments.
 
 ---
@@ -67,16 +67,16 @@ Optional, for the take-home Lab 3 only: a laptop with Python 3.10 or newer.
 
 ### Lab summary
 
-| Lab | What you do | Time |
-| --- | --- | --- |
-| Lab 0 · Hello, model | Connect to a model, ask a question, read the tokens used and seconds taken. | about 20 min |
-| Lab 1 · Policy Q&A | Chunk and embed a synthetic college policy, retrieve, answer four fixed questions. Then change one setting at a time and see what breaks. | about 30 min |
-| Lab 2 · Tool-using agent | An agent designs an RC low-pass filter using two tools. Read its trace, then write the loop by hand. | about 30 min |
-| Lab 3 (optional) | Serve the same two tools over MCP from your laptop. File: `rc_server.py`. | take-home |
+| Lab | What you do |
+| --- | --- |
+| Lab 0 · Hello, model | Connect to a model, ask a question, read the tokens used and seconds taken. |
+| Lab 1 · Policy Q&A | Chunk and embed a synthetic college policy, retrieve, answer four fixed questions. Then change one setting at a time and see what breaks. |
+| Lab 2 · Tool-using agent | An agent built with Microsoft Agent Framework checks attendance eligibility (42 of 60 classes against a 75% rule) using two tools: `attendance_percent` and `classes_needed`. Read its tool-call trace, try the "break it" experiments, then see the same loop written by hand with the `openai` library (Part F). |
+| Lab 3 (optional, take-home) | Serve the same tools over MCP from your laptop. |
 
 Notes:
-- Lab 1 downloads a small embedding model (about 90 MB) on the first run. This takes a minute or two.
-- Lab 2 installs Microsoft Agent Framework with `pip`. Do not interrupt the install.
+- Lab 1 downloads a small embedding model (about 90 MB) on the first run.
+- Lab 2 installs Microsoft Agent Framework with `pip`. Do not interrupt the install. If the framework cells fail, run Part F at the end of the notebook instead.
 
 ### Common errors
 
@@ -91,24 +91,22 @@ Notes:
 
 ## 5. Presentation
 
-- Slides is in the `Presentation/` folder.
+- The session slide deck (`.pptx`) is in the [`Presentation/`](./Presentation/) folder. Download it and open it in PowerPoint (or upload it to Google Slides).
 
 ---
 
 ## 6. Videos used in the session
 
-Videos are played by the speakers during the session. You do not need to watch them in advance.
+These videos are part of the session. Watching them in advance is optional.
 
-| When | Video | Notes |
+| Module | Video | Link |
 | --- | --- | --- |
-| Module 3, concepts (optional) | Jeff Su, *AI Agents, Clearly Explained* | about 2-minute clip |
-| Module 4, video block (one of two) | Max Tkacz, *The AI Agent Path to Prod: Building for Reliability* (WeAreDevelopers World Congress 2025) | about 18 minutes of chapters on reliability |
-| Module 4, video block (one of two) | Vitor Balocco, *MCP Security: The Exploit Playbook and How to Stop Them* (MLOps Community, Nov 2025) | about 15 minutes, security |
+| Module 3 · Agents that use tools | *AI agents explained* (Google Cloud) | https://www.youtube.com/watch?v=d0wUM8hIaxE |
+| Module 4 · MCP | *How Model Context Protocol (MCP) actually works* (Google Cloud Tech) | https://www.youtube.com/watch?v=cGuyrANVi4A |
+| Module 4 · Security | *MCP Security: The Exploit Playbook (And How to Stop Them)* (Vitor Balocco) | https://www.youtube.com/watch?v=xsiQRePC5-s |
+| Module 4 · Reliability (additional) | *The AI Agent Path to Prod: Building for Reliability* (Max Tkacz, WeAreDevelopers World Congress 2025) | https://www.wearedevelopers.com/videos/1523-the-ai-agent-path-to-prod-building-for-reliability |
 
-Add the video links here:
-
- **https://www.wearedevelopers.com/videos/1523-the-ai-agent-path-to-prod-building-for-reliability**
-**https://home.mlops.community/public/videos/mcp-security-the-exploit-playbook-and-how-to-stop-them-vitor-balocco-2025-11-25**
+While watching the security video, note which leg of the "lethal trifecta" (private data, untrusted content, a way out) each example removes.
 
 Modules 1 and 2 use a short chat poll and discussion instead of a video.
 
