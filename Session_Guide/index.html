@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI and ML Ops for Deployable AI Systems · Session guide and labs</title>
+<style>
+  :root {
+    --bg: #f6f4ee; --card: #fffefa; --ink: #101b2c; --muted: #4a5568; --line: #d9d6c9;
+    --teal: #147a6f; --teal-soft: #e3f0ee; --on-teal: #ffffff; --code: #ebe8dd;
+    --warn: #fbeed2; --warn-line: #e0a52c; --warn-ink: #7a4d00; --amber: #f5b800;
+    --shadow: 0 10px 30px rgba(16, 27, 44, .08); --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --bg: #0a1220; --card: #111c30; --ink: #e8edf5; --muted: #a6b3c7; --line: #223249;
+    --teal: #3fd0bd; --teal-soft: #11302f; --on-teal: #05231f; --code: #1a2a44;
+    --warn: #33270f; --warn-line: #b9881f; --warn-ink: #f5c75a; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); transition: background .3s, color .3s;
+         font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--teal); }
+  a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+  #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 30;
+              background: linear-gradient(90deg, var(--teal), var(--amber)); }
+
+  /* ---------- hero ---------- */
+  header.hero { position: relative; overflow: hidden; color: #f7f5ef; padding: 84px 0 64px;
+                background: radial-gradient(1200px 500px at 15% -10%, #1d3a5c 0%, transparent 60%),
+                            radial-gradient(900px 500px at 95% 110%, #0f4d49 0%, transparent 55%), #0a1424; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.01em; }
+  .grad { background: linear-gradient(100deg, #6fe3d2, #f5b800, #6fe3d2); background-size: 220% 100%;
+          -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+  @keyframes shine { to { background-position: 220% 0; } }
+  .hero p.sub { max-width: 680px; color: #cfd8e6; font-size: 1.12rem; margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .fact { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .15); backdrop-filter: blur(6px);
+          border-radius: 999px; padding: 6px 15px; font-size: .92rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 34px; max-width: 640px; }
+  .stat { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 2rem; line-height: 1.1; color: #6fe3d2; }
+  .stat span { font-size: .88rem; color: #cfd8e6; }
+  .cta { display: inline-flex; gap: 8px; align-items: center; margin-top: 26px; padding: 12px 22px; border-radius: 12px; font-weight: 700;
+         background: linear-gradient(100deg, #3fd0bd, #f5b800); color: #07201c; text-decoration: none; box-shadow: 0 8px 24px rgba(63, 208, 189, .3);
+         transition: transform .2s, box-shadow .2s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(63, 208, 189, .45); }
+
+  /* ---------- nav ---------- */
+  nav.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent);
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.top .row { display: flex; align-items: center; gap: 6px; max-width: 1000px; margin: 0 auto; padding: 7px 22px; }
+  nav.top ul { display: flex; gap: 2px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; flex: 1; }
+  nav.top a { display: block; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: .92rem; font-weight: 600; transition: background .2s; }
+  nav.top a:hover { background: var(--teal-soft); }
+  nav.top a.on { background: var(--teal); color: var(--on-teal); }
+  .iconbtn { border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.05rem; }
+  .iconbtn:hover { background: var(--teal-soft); }
+
+  /* ---------- layout ---------- */
+  main { padding: 10px 0 70px; }
+  section { margin: 56px 0; }
+  h2 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -.01em; }
+  h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); transition: background .3s, border-color .3s; }
+  .tag { display: inline-block; background: var(--teal-soft); color: var(--teal); border-radius: 999px; padding: 2px 11px; font-size: .8rem; font-weight: 700; }
+  .small { font-size: .9rem; color: var(--muted); }
+  code, kbd { background: var(--code); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  ul.tight { margin: 6px 0 6px 18px; padding: 0; }
+  ul.tight li { margin: 4px 0; }
+
+  /* reveal on scroll (only when JS is on) */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- habits ---------- */
+  .habits { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); position: relative; margin-bottom: 14px; }
+  .habit { position: relative; border-top: 4px solid var(--teal); transform-style: preserve-3d; transition: transform .15s ease-out, box-shadow .2s, opacity .7s; }
+  .habit:hover { box-shadow: 0 16px 38px rgba(20, 122, 111, .25); }
+  .habit .n { position: absolute; right: 16px; top: 8px; font-size: 3rem; font-weight: 800; color: var(--teal-soft); line-height: 1; }
+  .habit h3 { margin: 0 0 6px; }
+  .habit p { margin: 0 0 8px; position: relative; }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; margin: 10px 0 0 12px; padding-left: 0; list-style: none; border-left: 3px solid var(--line); }
+  .t { position: relative; padding: 0 0 18px 30px; }
+  .t::before { content: ""; position: absolute; left: -11px; top: 22px; width: 19px; height: 19px; border-radius: 50%; background: var(--teal); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--teal); }
+  .t.rest { padding-bottom: 12px; }
+  .t.rest::before { width: 11px; height: 11px; left: -7px; top: 8px; background: var(--line); box-shadow: none; }
+  .t.rest .card { padding: 8px 18px; box-shadow: none; background: transparent; border-style: dashed; color: var(--muted); font-size: .93rem; }
+  .t .time { font-weight: 700; color: var(--teal); font-size: .93rem; letter-spacing: .02em; }
+  .t h3 { margin: 2px 0 6px; font-size: 1.1rem; }
+  .t:not(.rest) .card { transition: transform .2s, box-shadow .2s; }
+  .t:not(.rest) .card:hover { transform: translateX(4px); box-shadow: 0 14px 34px rgba(20, 122, 111, .2); }
+  .chip { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px; background: var(--teal); color: var(--on-teal); font-weight: 700; font-size: .85rem; text-decoration: none; }
+  .chip.soft { background: var(--teal-soft); color: var(--teal); }
+
+  /* ---------- readiness ---------- */
+  .ready { display: grid; gap: 22px; grid-template-columns: 150px 1fr; align-items: center; }
+  .ring { position: relative; width: 130px; height: 130px; margin: auto; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 11; }
+  .ring .bg { stroke: var(--line); }
+  .ring .fg { stroke: url(#rg); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset .6s ease; }
+  .ring .txt { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 1.5rem; line-height: 1.1; }
+  .ring .txt small { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { margin: 6px 0; }
+  .checks label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 8px 10px; border-radius: 10px; transition: background .2s; }
+  .checks label:hover { background: var(--teal-soft); }
+  .checks input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--teal); flex: none; }
+  .checks input:checked + span { color: var(--muted); }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 4px 0 12px 48px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 33px; height: 33px; border-radius: 50%; background: var(--teal); color: var(--on-teal); font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 5px var(--teal-soft); }
+  .notice { background: var(--warn); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 14px 18px; margin: 18px 0; }
+  .notice strong:first-child { color: var(--warn-ink); }
+  button.copy { font: inherit; font-size: .92em; cursor: pointer; background: var(--code); color: var(--ink); border: 1px dashed var(--teal); border-radius: 6px; padding: 1px 8px; }
+  button.copy:hover { background: var(--teal-soft); }
+
+  /* ---------- labs ---------- */
+  .lab { position: relative; overflow: hidden; border-left: 6px solid var(--teal); }
+  .lab::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+                background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(63, 208, 189, .14), transparent 60%); }
+  .lab:hover::after { opacity: 1; }
+  .lab .big { position: absolute; right: 18px; top: -6px; font-size: 6rem; font-weight: 900; color: var(--teal-soft); line-height: 1; pointer-events: none; }
+  .lab header { position: relative; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+  .lab h3 { margin: 0; font-size: 1.4rem; }
+  .lab h4 { margin: 16px 0 4px; }
+  .lab > * { position: relative; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--teal); transition: transform .2s, box-shadow .2s; }
+  .btn.primary { background: var(--teal); color: var(--on-teal); }
+  .btn.secondary { background: transparent; color: var(--teal); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 122, 111, .28); }
+
+  /* ---------- help ---------- */
+  .search { width: 100%; max-width: 420px; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; margin-bottom: 14px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 18px; margin: 9px 0; transition: border-color .2s; }
+  details[open] { border-color: var(--teal); }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 8px 0 2px; color: var(--muted); }
+  #nomatch { display: none; color: var(--muted); }
+
+  /* ---------- reading ---------- */
+  .vids { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .vid { display: block; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+  .vid:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(20, 122, 111, .22); }
+  .vid .k { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .vid b { display: block; margin: 4px 0 2px; }
+  .vid span.by { color: var(--muted); font-size: .9rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 46px; color: var(--muted); font-size: .92rem; }
+  #top { position: fixed; right: 18px; bottom: 18px; z-index: 25; opacity: 0; pointer-events: none; transition: opacity .3s; background: var(--teal); color: var(--on-teal); border: 0; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); }
+  #top.show { opacity: 1; pointer-events: auto; }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .3s; z-index: 40; font-weight: 600; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  @media (max-width: 680px) { .ready { grid-template-columns: 1fr; } .lab .big { font-size: 4rem; } nav.top ul { display: none; } nav.top .row { justify-content: flex-end; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .js .reveal { opacity: 1; transform: none; } }
+  @media print { nav.top, #progress, #top, #net, .btns, .cta, .iconbtn { display: none !important; } header.hero { background: none; color: #000; padding: 20px 0; } .hero p.sub, .fact, .stat span { color: #000; } body { background: #fff; } .js .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Agentic AI and ML Ops<br>for <span class="grad">Deployable AI Systems</span></h1>
+    <p class="sub">From the demo that works once to the system you can trust. This page is your guide for the day: what we will cover, what to set up beforehand, and the three hands-on labs.</p>
+    <div class="facts">
+      <span class="fact">Online · 10:00 to 17:15 IST</span>
+      <span class="fact">Speakers: Bhushan and Shrushti</span>
+      <span class="fact">Free tools only</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">0</b><span>modules</span></div>
+      <div class="stat"><b data-count="3">0</b><span>hands-on labs</span></div>
+      <div class="stat"><b data-count="6">0</b><span>hours of content</span></div>
+    </div>
+    <a class="cta" href="#before">Start with the checklist <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<nav class="top" aria-label="Page sections">
+  <div class="row">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#before">Before you join</a></li>
+      <li><a href="#how">Run a lab</a></li>
+      <li><a href="#lab0">Lab 0</a></li>
+      <li><a href="#lab1">Lab 1</a></li>
+      <li><a href="#lab2">Lab 2</a></li>
+      <li><a href="#help">Help</a></li>
+      <li><a href="#more">Watch</a></li>
+    </ul>
+    <button class="iconbtn" id="theme" aria-label="Switch between light and dark theme" title="Light / dark">◐</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="about" class="reveal">
+  <h2>What this session is about</h2>
+  <p class="lead">This is not another introduction to what AI can do. We look at how industry actually uses AI, what it takes to move from a demo that works once to something a team can rely on, and what that means for your teaching, your curriculum and your students' careers.</p>
+  <div class="habits" aria-label="The four habits we build through the day">
+    <div class="card habit reveal" style="--d:.05s"><span class="n">1</span><h3>Configure</h3><p>Keep the model, the key and the settings in one place.</p><span class="tag">Lab 0</span></div>
+    <div class="card habit reveal" style="--d:.15s"><span class="n">2</span><h3>Evaluate</h3><p>Test with a fixed set of questions and check what was retrieved.</p><span class="tag">Lab 1</span></div>
+    <div class="card habit reveal" style="--d:.25s"><span class="n">3</span><h3>Observe</h3><p>Trace every step and tool call an agent makes.</p><span class="tag">Lab 2</span></div>
+    <div class="card habit reveal" style="--d:.35s"><span class="n">4</span><h3>Control</h3><p>Limit tools, require approval, guard inputs and outputs.</p><span class="tag">Module 4</span></div>
+  </div>
+  <p class="small">Machine Learning Ops is what you do after the demo works.</p>
+</section>
+
+<section id="schedule" class="reveal">
+  <h2>The day at a glance</h2>
+  <p class="lead">All times are IST. Each module follows the same rhythm: a problem, the concept, a lab, then a takeaway.</p>
+  <ol class="timeline">
+    <li class="t reveal"><div class="card"><div class="time">10:00 – 11:30</div><h3>Module 1 · AI reality check</h3><div>What works, what fails, and how industry thinks about it.</div><a class="chip" href="#lab0">Lab 0 · Same question, six runs</a></div></li>
+    <li class="t rest"><div class="card">11:30 – 11:45 · Tea break</div></li>
+    <li class="t reveal"><div class="card"><div class="time">11:45 – 13:15</div><h3>Module 2 · Embeddings and RAG</h3><div>Giving AI your own knowledge, and learning where it breaks.</div><a class="chip" href="#lab1">Lab 1 · Build, break and score a RAG pipeline</a></div></li>
+    <li class="t rest"><div class="card">13:15 – 14:00 · Lunch break</div></li>
+    <li class="t reveal"><div class="card"><div class="time">14:00 – 15:30</div><h3>Module 3 · Agents that use tools</h3><div>From chatbot to agentic engineering, and how agents fail.</div><a class="chip" href="#lab2">Lab 2 · An agent with tools</a></div></li>
+    <li class="t rest"><div class="card">15:30 – 15:45 · Tea break</div></li>
+    <li class="t reveal"><div class="card"><div class="time">15:45 – 17:15</div><h3>Module 4 · MCP, multi-agent, security and the Microsoft stack</h3><div>Beyond the demo: what it takes to run agents safely.</div><span class="chip soft">Speaker-led demo</span></div></li>
+  </ol>
+</section>
+
+<section id="before" class="reveal">
+  <h2>Before you join (about 15 minutes)</h2>
+  <p class="lead">Please finish this before the session so the labs start on time. Tick each item as you go. Everything is free and uses synthetic documents only.</p>
+
+  <div class="card ready">
+    <div class="ring" role="img" aria-label="Readiness progress">
+      <svg viewBox="0 0 130 130" width="130" height="130" aria-hidden="true">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0bd"/><stop offset="1" stop-color="#f5b800"/></linearGradient></defs>
+        <circle class="bg" cx="65" cy="65" r="54"/><circle class="fg" id="fg" cx="65" cy="65" r="54"/>
+      </svg>
+      <div class="txt"><div><span id="done">0</span>/5<small>ready</small></div></div>
+    </div>
+    <ul class="checks">
+      <li><label><input type="checkbox" class="rc"><span>A <strong>Google account</strong>, to run notebooks in Google Colab.</span></label></li>
+      <li><label><input type="checkbox" class="rc"><span>A <strong>free Groq account and API key</strong> (steps below). The key is personal.</span></label></li>
+      <li><label><input type="checkbox" class="rc"><span>A modern browser. <strong>Chrome</strong> is recommended.</span></label></li>
+      <li><label><input type="checkbox" class="rc"><span><strong>Network access.</strong> These must open on your network: <code>colab.research.google.com</code>, <code>console.groq.com</code>, <code>api.groq.com</code>, <code>pypi.org</code>, <code>huggingface.co</code>, <code>github.com</code>, <code>raw.githubusercontent.com</code>. If any is blocked, ask your IT team, or tell us before the session.</span></label></li>
+      <li><label><input type="checkbox" class="rc"><span><strong>Tested Lab 0 once</strong>, so any access problem is found early.</span></label></li>
+    </ul>
+  </div>
+
+  <h3>Get your free Groq key (3 to 6 minutes)</h3>
+  <ol class="steps">
+    <li>Go to <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> and sign up with your email.</li>
+    <li>Open <strong>API Keys</strong> and click <strong>Create API Key</strong>. Copy it now, because you may not see it again.</li>
+    <li>You will save it inside Colab in the next section, so you do not have to paste it every time.</li>
+  </ol>
+  <p class="small"><strong>Backup:</strong> if Groq does not let you sign up, use Google AI Studio (aistudio.google.com) and set <code>PROVIDER = "google"</code> in the settings cell of each notebook. Use public text only on the free tier, because free-tier data may be used to improve Google products.</p>
+  <div class="notice"><strong>Keep your key private.</strong> Never paste it in chat, on a slide, in a document or in a feedback form. Use only the synthetic documents in these labs, and do not paste real student or staff data into any free tool. If you used a shared computer, delete or rotate your key afterwards.</div>
+</section>
+
+<section id="how" class="reveal">
+  <h2>How to run a lab</h2>
+  <p class="lead">Each lab is a notebook file (<code>.ipynb</code>). You download it, upload it to Google Colab, and run its cells one by one. The steps are the same for every lab.</p>
+  <ol class="steps">
+    <li><strong>Download the notebook.</strong> Use the <em>Download notebook</em> button in the lab section below. If it opens as text in your browser, right-click the button, choose <em>Save link as…</em> and save the file on your computer.</li>
+    <li><strong>Open Google Colab.</strong> Go to <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a> and sign in with your Google account.</li>
+    <li><strong>Upload the notebook.</strong> Choose <em>File → Upload notebook</em> (or the <em>Upload</em> tab on the start screen) and select the file you downloaded.</li>
+    <li><strong>Save your key once.</strong> Click the <strong>key icon</strong> on the left (<em>Secrets</em>), add a secret named <button class="copy" data-copy="GROQ_API_KEY" title="Click to copy">GROQ_API_KEY</button>, paste your key, and switch on <strong>Notebook access</strong>. Do this for each notebook you open, or paste the key when asked.</li>
+    <li><strong>Connect and run.</strong> Click <strong>Connect</strong>, then run the cells <strong>in order from the top</strong> with <kbd>Shift</kbd> + <kbd>Enter</kbd>. Wait for each cell to finish before running the next.</li>
+  </ol>
+  <div class="notice"><strong>Tip:</strong> each lab explains every block before you run it. Read it first, run it, then compare what you see with the "What to expect" note. If you see an error, read the line after <code>WHAT IT MEANS</code>, and check the <a href="#help">help section</a>.</div>
+</section>
+
+<section id="lab0" class="reveal">
+  <article class="card lab">
+    <span class="big" aria-hidden="true">0</span>
+    <header><h3>Lab 0 · Same question, six runs</h3><span class="tag">Module 1 · about 10 minutes</span></header>
+    <div class="meta"><span class="tag">Needs: Colab and your Groq key</span></div>
+    <p><strong>The idea:</strong> the same question can get different answers, so "it looked fine once" is not a test. You ask one question six times, score every answer automatically, and read the pass rate. This is how industry teams start to test AI.</p>
+    <h4>What you will do</h4>
+    <ul class="tight">
+      <li>Set up the model, the provider and your key in one place.</li>
+      <li>Run a quick smoke test and read the tokens used and seconds taken.</li>
+      <li>Ask one question about a made-up college six times and see how many answers pass.</li>
+      <li>Optional: give the model the document and compare the score.</li>
+    </ul>
+    <p><strong>Note down:</strong> your pass rate (for example 4/6) and one answer that surprised you.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://raw.githubusercontent.com/Shrusti13/Agentic_AI_Embeddings_RAG/main/Lab_Files/Lab0_Same_Question_Six_Runs.ipynb" download>⬇ Download notebook</a>
+      <a class="btn secondary" href="https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab0_Same_Question_Six_Runs.ipynb" target="_blank" rel="noopener">Shortcut: open directly in Colab ↗</a>
+    </div>
+    <p class="small">File: <code>Lab0_Same_Question_Six_Runs.ipynb</code>. Keep the tab open and your key saved, because Lab 1 uses the same key.</p>
+  </article>
+</section>
+
+<section id="lab1" class="reveal">
+  <article class="card lab">
+    <span class="big" aria-hidden="true">1</span>
+    <header><h3>Lab 1 · Build a RAG pipeline, break it, then score it</h3><span class="tag">Module 2 · about 25 minutes</span></header>
+    <div class="meta"><span class="tag">Needs: Colab and your Groq key</span><span class="tag">First run downloads a 90 MB model</span></div>
+    <p><strong>The idea:</strong> a language model has never read your documents. RAG (retrieval-augmented generation) first <em>finds</em> the right passage, then asks the model to <em>answer from it</em>. You build it, break it on purpose, and measure the damage with a scorecard.</p>
+    <h4>What you will do</h4>
+    <ul class="tight">
+      <li>Cut a synthetic college rulebook into chunks and turn them into embeddings.</li>
+      <li>See why meaning-based search finds "re-evaluation" when a student writes "redo my exam".</li>
+      <li>Ask four fixed questions and read a scorecard: was the right chunk found, and is the answer right?</li>
+      <li>Change <strong>one setting at a time</strong> (tiny chunks, an old circular, guessing allowed), watch what breaks, then fix it.</li>
+    </ul>
+    <p><strong>Note down:</strong> one failure you caused, and which setting caused it.</p>
+    <div class="notice"><strong>Be patient on the first run.</strong> The install and the 90 MB embedding model download can take a minute or two. Do not stop or restart the cell.</div>
+    <div class="btns">
+      <a class="btn primary" href="https://raw.githubusercontent.com/Shrusti13/Agentic_AI_Embeddings_RAG/main/Lab_Files/Lab1_RAG_Build_Break_Score.ipynb" download>⬇ Download notebook</a>
+      <a class="btn secondary" href="https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab1_RAG_Build_Break_Score.ipynb" target="_blank" rel="noopener">Shortcut: open directly in Colab ↗</a>
+    </div>
+    <p class="small">File: <code>Lab1_RAG_Build_Break_Score.ipynb</code>. Embeddings run inside the notebook and need no key. Only the final answer step uses your Groq key.</p>
+  </article>
+</section>
+
+<section id="lab2" class="reveal">
+  <article class="card lab">
+    <span class="big" aria-hidden="true">2</span>
+    <header><h3>Lab 2 · An agent with tools</h3><span class="tag">Module 3 · about 30 minutes</span></header>
+    <div class="meta"><span class="tag">Needs: Colab and your Groq key</span></div>
+    <p><strong>The idea:</strong> language models are unreliable at exact arithmetic. So we let code do the arithmetic and let the model decide which tool to call. You run an agent built with Microsoft Agent Framework (open source, Python) and read its tool-call trace.</p>
+    <h4>What you will do</h4>
+    <ul class="tight">
+      <li>Give an agent one tool, then a second tool, for an attendance-eligibility problem (42 of 60 classes against a 75% rule).</li>
+      <li>Read the <strong>tool-call trace</strong>: which tools it chose, with which inputs, in which order.</li>
+      <li>Poke it and break it: a vague tool description, wrong units, a step limit, a question beyond its tools.</li>
+      <li>See the same loop written by hand with the <code>openai</code> library.</li>
+    </ul>
+    <p><strong>Note down:</strong> the tool-call trace for one question, and one thing that surprised you.</p>
+    <div class="notice"><strong>If the framework install fails,</strong> do not interrupt it, and run <strong>Part F</strong> at the end of the notebook instead. It does the same thing with only the <code>openai</code> library.</div>
+    <div class="btns">
+      <a class="btn primary" href="https://raw.githubusercontent.com/Shrusti13/Agentic_AI_Embeddings_RAG/main/Lab_Files/Lab2_Agent_tools.ipynb" download>⬇ Download notebook</a>
+      <a class="btn secondary" href="https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab2_Agent_tools.ipynb" target="_blank" rel="noopener">Shortcut: open directly in Colab ↗</a>
+    </div>
+    <p class="small">File: <code>Lab2_Agent_tools.ipynb</code>.</p>
+  </article>
+</section>
+
+<section id="help" class="reveal">
+  <h2>Help: something went wrong</h2>
+  <p class="lead">Most problems are one of these. Type a word to filter, or open a row.</p>
+  <input class="search" id="q" type="search" placeholder="Search, for example 401, key, slow…" aria-label="Search troubleshooting">
+  <div id="faq">
+    <details><summary><code>NameError</code> appears</summary><p>A cell above was skipped, or the session was reset. Run all the cells above it, in order from the top.</p></details>
+    <details><summary>401 or "invalid API key"</summary><p>The key was rejected. Paste it again with no spaces, or check the <code>GROQ_API_KEY</code> secret and that <strong>Notebook access</strong> is switched on.</p></details>
+    <details><summary>429 or "rate limit"</summary><p>You reached the free limit. Wait one minute and run the cell again. Many people on the same network can reach the limit sooner.</p></details>
+    <details><summary>404 or "model not found"</summary><p>Providers rename models. Copy a current model name from the provider's list into the <code>PROVIDERS</code> settings, then run the settings cell again.</p></details>
+    <details><summary>The answer is empty</summary><p>The model used up its token budget while thinking. Run the cell again, or raise <code>max_tokens</code> in the <code>ask</code> function.</p></details>
+    <details><summary>Lab 1 seems stuck at the start (slow)</summary><p>The first run installs packages and downloads a 90 MB embedding model. Wait a minute or two. If <code>huggingface.co</code> or <code>pypi.org</code> is blocked on your network, tell us.</p></details>
+    <details><summary>Colab disconnected, or I came back after a break</summary><p>Reconnect and run the cells again from the top. The key stays saved in Colab Secrets.</p></details>
+    <details><summary>I cannot sign up for Groq (key)</summary><p>Use the Google AI Studio backup described in <a href="#before">Before you join</a>, and set <code>PROVIDER = "google"</code>. Public text only.</p></details>
+  </div>
+  <p id="nomatch">No match. Try another word, or ask in the session chat.</p>
+</section>
+
+<section id="more" class="reveal">
+  <h2>Optional watching and sources</h2>
+  <p class="lead">Nothing here is required. Watch what interests you, before or after the session.</p>
+  <div class="vids">
+    <a class="card vid" href="https://www.youtube.com/watch?v=LPZh9BOjkQs" target="_blank" rel="noopener"><span class="k">Module 1 · How language models work</span><b>Large Language Models explained briefly</b><span class="by">3Blue1Brown</span></a>
+    <a class="card vid" href="https://www.youtube.com/watch?v=T-D1OfcDW1M" target="_blank" rel="noopener"><span class="k">Module 2 · RAG</span><b>What is Retrieval-Augmented Generation (RAG)?</b><span class="by">IBM Technology</span></a>
+    <a class="card vid" href="https://www.youtube.com/watch?v=d0wUM8hIaxE" target="_blank" rel="noopener"><span class="k">Module 3 · Agents</span><b>AI agents explained</b><span class="by">Google Cloud</span></a>
+    <a class="card vid" href="https://www.youtube.com/watch?v=cGuyrANVi4A" target="_blank" rel="noopener"><span class="k">Module 4 · MCP</span><b>How Model Context Protocol (MCP) actually works</b><span class="by">Google Cloud Tech</span></a>
+    <a class="card vid" href="https://www.youtube.com/watch?v=xsiQRePC5-s" target="_blank" rel="noopener"><span class="k">Module 4 · Security</span><b>MCP Security: The Exploit Playbook (And How to Stop Them)</b><span class="by">Vitor Balocco</span></a>
+    <a class="card vid" href="https://www.wearedevelopers.com/videos/1523-the-ai-agent-path-to-prod-building-for-reliability" target="_blank" rel="noopener"><span class="k">Module 4 · Reliability</span><b>The AI Agent Path to Prod: Building for Reliability</b><span class="by">Max Tkacz</span></a>
+  </div>
+  <p class="small" style="margin-top:16px">Case studies discussed in the session (Air India, IndiGo, MEO, Telstra, Dentsu and the University of Sydney's Cogniti) come from Microsoft customer stories and are company-reported figures. Module 4 content follows Microsoft Learn documentation. The embedding model used in Lab 1 is <code>sentence-transformers/all-MiniLM-L6-v2</code>.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- Add the feedback form link here when it is ready, for example: <p><a href="FORM-URL">Share your feedback</a></p> -->
+    <p>Agentic AI and ML Ops for Deployable AI Systems. All labs use free tools and synthetic documents only.</p>
+  </div>
+</footer>
+
+<button id="top" aria-label="Back to top" title="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var $ = function (s) { return doc.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(doc.querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  root.classList.add('js');
+
+  // theme
+  var saved = store.get('theme');
+  root.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  $('#theme').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    store.set('theme', root.dataset.theme);
+  });
+
+  // toast
+  var toast = $('#toast'), tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 1800); }
+
+  // copy chips
+  $$('button.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { say('Copied ' + t); }, function () { say('Select and copy: ' + t); });
+    });
+  });
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  // counters
+  var cio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      var end = +e.target.dataset.count, n = 0;
+      if (reduce) { e.target.textContent = end; return; }
+      var iv = setInterval(function () { n++; e.target.textContent = n; if (n >= end) clearInterval(iv); }, 140);
+    });
+  });
+  $$('[data-count]').forEach(function (el) { cio.observe(el); });
+
+  // scroll progress, back to top, active nav
+  var bar = $('#progress'), topBtn = $('#top');
+  function onScroll() {
+    var h = root.scrollHeight - root.clientHeight;
+    bar.style.width = (h > 0 ? (root.scrollTop / h) * 100 : 0) + '%';
+    topBtn.classList.toggle('show', root.scrollTop > 700);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  var links = $$('nav.top a');
+  var nio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  $$('main section[id]').forEach(function (s) { nio.observe(s); });
+
+  // readiness checklist with ring and confetti
+  var checks = $$('.rc'), fg = $('#fg'), done = $('#done'), CIRC = 339.3;
+  var was = 0;
+  function saveState() { store.set('ready', JSON.stringify(checks.map(function (c) { return c.checked; }))); }
+  try { var st = JSON.parse(store.get('ready') || '[]'); checks.forEach(function (c, i) { c.checked = !!st[i]; }); } catch (e) {}
+  function update(fire) {
+    var n = checks.filter(function (c) { return c.checked; }).length;
+    done.textContent = n; fg.style.strokeDashoffset = CIRC - CIRC * n / checks.length;
+    if (fire && n === checks.length && was < n) { say('You are ready. See you in the session!'); if (!reduce) confetti(); }
+    was = n;
+  }
+  checks.forEach(function (c) { c.addEventListener('change', function () { saveState(); update(true); }); });
+  update(false);
+
+  // troubleshooting filter
+  var faq = $$('#faq details'), q = $('#q'), nm = $('#nomatch');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    faq.forEach(function (d) { var m = !v || d.textContent.toLowerCase().indexOf(v) > -1; d.style.display = m ? '' : 'none'; if (m) shown++; if (v && m) d.open = true; });
+    nm.style.display = shown ? 'none' : 'block';
+  });
+
+  // glow that follows the cursor on lab cards, tilt on habit cards
+  $$('.lab').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    $$('.habit').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'perspective(700px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-3px)';
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+  }
+
+  // animated network in the hero
+  var cv = $('#net'), cx = cv.getContext('2d'), W, H, pts = [], mouse = { x: -999, y: -999 }, running = true, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function size() {
+    var r = cv.parentElement.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var n = Math.max(24, Math.min(80, Math.round(W * H / 14000))); pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1.2 + Math.random() * 1.8 });
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      for (var j = i + 1; j < pts.length; j++) {
+        var q2 = pts[j], dx = p.x - q2.x, dy = p.y - q2.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 130) { cx.strokeStyle = 'rgba(111,227,210,' + (.28 * (1 - d / 130)) + ')'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q2.x, q2.y); cx.stroke(); }
+      }
+      var md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 160) { cx.strokeStyle = 'rgba(245,184,0,' + (.5 * (1 - md / 160)) + ')'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); }
+      cx.fillStyle = md < 160 ? '#f5b800' : '#6fe3d2'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    if (running && !reduce) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  window.addEventListener('resize', function () { size(); if (reduce) draw(); });
+  cv.parentElement.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  cv.parentElement.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+  new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !running) { running = true; draw(); } running = v; }).observe(cv.parentElement);
+
+  // confetti
+  function confetti() {
+    var c = $('#confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    var cols = ['#3fd0bd', '#f5b800', '#ffffff', '#6fe3d2', '#ff7a59'], ps = [];
+    for (var i = 0; i < 120; i++) ps.push({ x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 6, c: cols[i % cols.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 });
+    var f = 0;
+    (function step() {
+      g.clearRect(0, 0, c.width, c.height); f++;
+      ps.forEach(function (p) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); });
+      if (f < 130) requestAnimationFrame(step); else g.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
