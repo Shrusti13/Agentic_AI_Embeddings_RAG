@@ -5,14 +5,29 @@ This repository holds everything you need for the hands-on labs and the session 
 
 ---
 
+## Quick links
+
+| What | Where | Open in Colab |
+| --- | --- | --- |
+| 📘 **Session Guide** (start here: schedule, checklist, lab steps, help) | [`Session_Guide/index.html`](./Session_Guide/index.html) · [view in browser](https://htmlpreview.github.io/?https://github.com/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Session_Guide/index.html) | – |
+| Lab 0 · Same question, six runs | [`Lab0_Same_Question_Six_Runs.ipynb`](./Lab_Files/Lab0_Same_Question_Six_Runs.ipynb) | [Open ↗](https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab0_Same_Question_Six_Runs.ipynb) |
+| Lab 1 · Build, break and score a RAG pipeline | [`Lab1_RAG_Build_Break_Score.ipynb`](./Lab_Files/Lab1_RAG_Build_Break_Score.ipynb) | [Open ↗](https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab1_RAG_Build_Break_Score.ipynb) |
+| Lab 2 · An agent with tools | [`Lab2_Agent_tools.ipynb`](./Lab_Files/Lab2_Agent_tools.ipynb) | [Open ↗](https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/Lab2_Agent_tools.ipynb) |
+| 🏠 **Try It Yourself** · LMS Course Assistant (take-home) | [`TryItYourself/`](./Lab_Files/TryItYourself/) | [Open ↗](https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/TryItYourself/LMS_Course_Assistant_Lab.ipynb) |
+| Slides | [`Presentation/`](./Presentation/) | – |
+
+> **Session Guide:** the guide is a single HTML page. Use the *view in browser* link above, or download `index.html` and open it in Chrome.
+
+---
+
 ## 1. Modules at a glance
 
 | Module | Topic | Hands-on |
 | --- | --- | --- |
-| 1 | AI reality check: what works, what fails, LLMs, workflows and agents | Lab 0 · Hello, model |
-| 2 | Embeddings and RAG: giving AI your own knowledge | Lab 1 · Policy Q&A |
-| 3 | Agents that use tools: from chatbot to agentic engineering | Lab 2 · Tool-using agent |
-| 4 | Beyond the demo: MCP, multi-agent systems, security, the Microsoft stack | Security demo + optional Lab 3 |
+| 1 | AI reality check: what works, what fails, LLMs, workflows and agents | Lab 0 · Same question, six runs |
+| 2 | Embeddings and RAG: giving AI your own knowledge | Lab 1 · Build, break and score a RAG pipeline |
+| 3 | Agents that use tools: from chatbot to agentic engineering | Lab 2 · An agent with tools |
+| 4 | Beyond the demo: MCP, multi-agent systems, security, the Microsoft stack | Security demo + Try It Yourself take-home lab |
 
 
 ---
@@ -21,20 +36,28 @@ This repository holds everything you need for the hands-on labs and the session 
 
 ```
 Agentic_AI_Embeddings_RAG/
+├── Session_Guide/
+│   └── index.html                        Session guide: schedule, checklist, lab steps, help
 ├── Lab_Files/
-│   ├── Lab0_Hello_LLM.ipynb       Module 1: connect to a model
-│   ├── Lab1_RAG_policy.ipynb      Module 2: build, break and fix RAG
-│   └── Lab2_Agent_tools.ipynb     Module 3: an agent that uses tools
-├── Presentation/                  Session slide deck (.pptx)
-└── Readme.md                      This file
+│   ├── Lab0_Same_Question_Six_Runs.ipynb Module 1: one question, six runs, a pass rate
+│   ├── Lab1_RAG_Build_Break_Score.ipynb  Module 2: build, break and score RAG
+│   ├── Lab2_Agent_tools.ipynb            Module 3: an agent that uses tools
+│   ├── TryItYourself/                    Take-home: LMS Course Assistant
+│   │   ├── LMS_Course_Assistant_Lab.ipynb   The take-home notebook
+│   │   ├── lms_course_pages.txt             Synthetic LMS course pages (for RAG)
+│   │   ├── lms_activity.csv                 Synthetic LMS activity report (S01 to S30)
+│   │   └── lms_server.py                    Read-only MCP server over the activity report
+│   └── legacy/                           Earlier versions of the labs (for reference only)
+├── Presentation/                         Session slide deck (.pptx and .pdf)
+└── Readme.md                             This file
 ```
 
 Suggested order:
 
-1. Read this page, then complete the **prerequisites** in section 3.
+1. Open the **[Session Guide](./Session_Guide/index.html)** and complete the **prerequisites** in section 3.
 2. Open the notebooks **in the order Lab 0, Lab 1, Lab 2**. Each one builds on the last (same key, same setup).
 3. During the session, follow the slides. Each module goes: problem, concept, how it connects to the lab, prerequisites, lab steps, takeaways.
-4. After the session, rerun the notebooks at your own pace and try the "break it" experiments.
+4. After the session, rerun the notebooks at your own pace, try the "break it" experiments, then do the **[Try It Yourself](#5-try-it-yourself-take-home-lab)** take-home lab.
 
 ---
 
@@ -45,10 +68,10 @@ Please finish these **before the session**.
 - **Google account**, to open notebooks in Google Colab.
 - **Free Groq account and API key**: create it at https://console.groq.com. The key is personal.
 - **Modern browser**, Chrome preferred.
-- **Network access.** These addresses must open on your network: `colab.research.google.com`, `console.groq.com`, `api.groq.com`, `pypi.org`, `huggingface.co`.
+- **Network access.** These addresses must open on your network: `colab.research.google.com`, `console.groq.com`, `api.groq.com`, `pypi.org`, `huggingface.co`, `github.com`, `raw.githubusercontent.com`.
 - **Test Lab 0 once** before the session so any access problem is found early.
 
-Optional, for the take-home Lab 3 only: a laptop with Python 3.10 or newer.
+Optional, to run the take-home MCP server (`lms_server.py`) on your own machine: a laptop with Python 3.10 or newer.
 
 ### Safety rules
 
@@ -60,19 +83,19 @@ Optional, for the take-home Lab 3 only: a laptop with Python 3.10 or newer.
 
 ## 4. Running a notebook in Colab
 
-1. Open the `.ipynb` file on GitHub and choose **Open in Colab**. Or go to colab.research.google.com, choose **GitHub**, and paste the repository address.
+1. Use the **Open ↗** link in [Quick links](#quick-links). Or download the `.ipynb` file and upload it at colab.research.google.com (**File → Upload notebook**).
 2. Click **Connect**.
-3. Run the cells **in order from the top**.
-4. When asked, paste your Groq key. It stays hidden.
+3. Save your Groq key once under Colab **Secrets** (key icon, name `GROQ_API_KEY`, notebook access on), or paste it when asked. It stays hidden.
+4. Run the cells **in order from the top**.
 
 ### Lab summary
 
 | Lab | What you do |
 | --- | --- |
-| Lab 0 · Hello, model | Connect to a model, ask a question, read the tokens used and seconds taken. Then ask the same question three times at two temperatures, and ask once with and once without a document. |
-| Lab 1 · Policy Q&A | See meaning as distance, then chunk and embed a synthetic college policy, retrieve, answer four fixed questions. Then change one setting at a time and see what breaks. |
-| Lab 2 · Tool-using agent | An agent built with Microsoft Agent Framework checks attendance eligibility (42 of 60 classes against a 75% rule) using two tools: `attendance_percent` and `classes_needed`. Read its tool-call trace, try the "break it" experiments, then see the same loop written by hand with the `openai` library (Part F). |
-| Lab 3 (optional, take-home) | Serve the same tools over MCP from your laptop. |
+| Lab 0 · Same question, six runs | Ask one question six times, score every answer automatically and read the pass rate. "It looked fine once" is not a test. |
+| Lab 1 · Build, break and score a RAG pipeline | Chunk and embed a synthetic college policy, retrieve, and answer four fixed questions. Then change one setting at a time, break it on purpose, and read the scorecard. |
+| Lab 2 · An agent with tools | An agent built with Microsoft Agent Framework checks attendance eligibility (42 of 60 classes against a 75% rule) using two tools: `attendance_percent` and `classes_needed`. Read its tool-call trace, try the "break it" experiments, then see the same loop written by hand with the `openai` library (Part F). |
+| Try It Yourself (take-home) | Build an LMS Course Assistant end to end. See [section 5](#5-try-it-yourself-take-home-lab). |
 
 Notes:
 - Lab 1 downloads a small embedding model (about 90 MB) on the first run.
@@ -89,13 +112,50 @@ Notes:
 
 ---
 
-## 5. Presentation
+## 5. Try It Yourself (take-home lab)
 
-- The session slide deck (`.pptx`) is in the [`Presentation/`](./Presentation/) folder. Download it and open it in PowerPoint (or upload it to Google Slides).
+**LMS Course Assistant**, about 2 hours, can be split over sessions. Folder: [`Lab_Files/TryItYourself/`](./Lab_Files/TryItYourself/) · [Open in Colab ↗](https://colab.research.google.com/github/Shrusti13/Agentic_AI_Embeddings_RAG/blob/main/Lab_Files/TryItYourself/LMS_Course_Assistant_Lab.ipynb)
+
+You build a small assistant over your Learning Management System (Moodle, Canvas, Blackboard or similar) with two roles:
+
+| Role | Question | Built from |
+| --- | --- | --- |
+| Student-facing | "What is the late penalty?" | **RAG** over the exported course pages |
+| Instructor-facing | "Which students are at risk? Draft a message for them." | An **agent** with **tools** over the LMS activity report, with **approval before any message is sent** |
+
+| Part | Idea |
+| --- | --- |
+| 1 | Response, tokens and cost: the model guesses without course context |
+| 2 | Embeddings: match a student's wording to the right LMS page |
+| 3 | Chunks: how chunk size changes what is found |
+| 4 | RAG: retrieve, then answer and name the source page |
+| 5 | Tools and the agent loop: exact look-ups on LMS data |
+| 6 | Approval and guardrails: messages held until the instructor approves |
+| 7 | MCP: offer the same read-only tools through a standard server (`lms_server.py`) |
+| 8 | Evaluate and break it: a fixed test set, a reference answer, and an indirect prompt injection |
+
+Files in the folder:
+
+| File | Purpose |
+| --- | --- |
+| [`LMS_Course_Assistant_Lab.ipynb`](./Lab_Files/TryItYourself/LMS_Course_Assistant_Lab.ipynb) | The take-home notebook. Start here. |
+| [`lms_course_pages.txt`](./Lab_Files/TryItYourself/lms_course_pages.txt) | Synthetic course pages: syllabus, late policy, submission guide, assignment briefs, forum FAQ, intervention policy |
+| [`lms_activity.csv`](./Lab_Files/TryItYourself/lms_activity.csv) | Synthetic activity report, one row per student (S01 to S30) |
+| [`lms_server.py`](./Lab_Files/TryItYourself/lms_server.py) | Read-only MCP server. Run locally with `pip install mcp` then `python lms_server.py` (needs `lms_activity.csv` in the same folder) |
+
+At the end, the notebook asks you to write **six lines** (scorecard, what broke, reference check, a surprising tool call, where a person must approve, and one real LMS task you would automate next).
+
+> All data is synthetic. To use your own LMS later, first agree with your IT and data-protection team what may be exported, and remove names and personal identifiers.
 
 ---
 
-## 6. Videos used in the session
+## 6. Presentation
+
+- The session slide deck (`.pptx`, plus a `.pdf` of Modules 1 and 2) is in the [`Presentation/`](./Presentation/) folder. Download it and open it in PowerPoint (or upload it to Google Slides).
+
+---
+
+## 7. Videos used in the session
 
 These videos are part of the session. Watching them in advance is optional.
 
@@ -114,7 +174,7 @@ Modules 1 and 2 use a live demo, a short chat poll and discussion. Each has one 
 
 ---
 
-## 7. Sources used in the session
+## 8. Sources used in the session
 
 Case studies (company-reported figures):
 - Air India AI.g, IndiGo 6Eskai, MEO ChatGOC, Telstra, Dentsu and the University of Sydney Cogniti, all from Microsoft customer stories.
@@ -129,6 +189,6 @@ Embedding model: `sentence-transformers/all-MiniLM-L6-v2`.
 
 ---
 
-## 8. Feedback
+## 9. Feedback
 
 Feedback form: **[FEEDBACK LINK]**
